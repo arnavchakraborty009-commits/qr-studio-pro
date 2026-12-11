@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Studio Pro</title>
+<style>
+body{background:#101426;color:white;font-family:Arial;padding:20px}
+main{max-width:450px;margin:auto}
+h1{text-align:center;color:#a78bfa}
+input,button{width:100%;padding:14px;margin:10px 0;box-sizing:border-box;border-radius:10px;font-size:16px}
+input{background:#202b45;color:white;border:1px solid #64748b}
+button{background:#8b5cf6;color:white;border:0;font-weight:bold}
+#preview{background:white;padding:15px;text-align:center;border-radius:12px;margin-top:20px}
+#qr{max-width:100%;display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>QR STUDIO PRO</h1>
+<p>নিজের QR Code তৈরি করো</p>
+<input id="data" placeholder="Website URL অথবা Text লিখুন">
+<button onclick="makeQR()">Generate QR Code</button>
+<div id="preview">
+<p style="color:black">Your QR Code</p>
+<img id="qr" alt="QR Code">
+</div>
+<button onclick="downloadQR()">Download PNG</button>
+</main>
+<script>
+function makeQR(){
+let data=document.getElementById('data').value.trim();
+if(!data){alert('আগে কিছু লিখুন');return}
+let url='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data='+encodeURIComponent(data);
+let img=document.getElementById('qr');
+img.src=url;
+img.style.display='block';
+}
+function downloadQR(){
+let img=document.getElementById('qr');
+if(!img.src||img.style.display==='none'){
+alert('আগে QR তৈরি করুন');return;
+}
+fetch(img.src).then(r=>r.blob()).then(blob=>{
+let a=document.createElement('a');
+a.href=URL.createObjectURL(blob);
+a.download='My-QRCode.png';
+a.click();
+setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}).catch(()=>alert('Download failed'));
+}
+</script>
+</body>
+</html>
+
